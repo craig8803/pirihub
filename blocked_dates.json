@@ -1,8 +1,8 @@
 {
   "casa-matutina": [
     {
-      "start": "2027-09-12",
-      "end": "2027-12-18",
+      "start": "2027-09-13",
+      "end": "2028-12-17",
       "title": "Airbnb: Airbnb (Not available)"
     }
   ],
@@ -18,15 +18,15 @@
       "title": "Booking.com: CLOSED - Not available"
     },
     {
-      "start": "2027-09-12",
-      "end": "2027-12-18",
+      "start": "2027-09-13",
+      "end": "2028-12-17",
       "title": "Airbnb: Airbnb (Not available)"
     }
   ],
   "casa-sol": [
     {
-      "start": "2027-12-16",
-      "end": "2027-12-18",
+      "start": "2027-12-17",
+      "end": "2028-12-17",
       "title": "Airbnb: Airbnb (Not available)"
     }
   ],
@@ -42,8 +42,8 @@
       "title": "Airbnb: Reserved"
     },
     {
-      "start": "2027-09-12",
-      "end": "2027-12-18",
+      "start": "2027-09-13",
+      "end": "2028-12-17",
       "title": "Airbnb: Airbnb (Not available)"
     }
   ]
