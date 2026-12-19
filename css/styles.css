@@ -193,10 +193,9 @@ h1, h2, h3 {
     margin: 0;
 }
 
+/* In the page header by default; floats beside the content only on wide
+   screens (see min-width: 1500px below) and as a bottom bar on phones. */
 .header-buttons {
-    position: fixed;
-    top: 15rem;
-    right: 2rem;
     z-index: 100;
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -208,8 +207,17 @@ h1, h2, h3 {
     border-radius: 10px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
     box-sizing: border-box;
-    max-height: calc(100vh - 16rem);
     overflow-y: auto;
+}
+
+/* Wide enough for the 900px content column plus the panel on its right */
+@media (min-width: 1500px) {
+    .header-buttons {
+        position: fixed;
+        top: 15rem;
+        right: 2rem;
+        max-height: calc(100vh - 16rem);
+    }
 }
 
 .book-now-btn {
@@ -975,9 +983,7 @@ footer {
     
     .header-buttons {
         gap: 0.5rem;
-        top: 13rem;
         width: 220px;
-        max-height: calc(100vh - 14rem);
     }
     
     .header-buttons a {
