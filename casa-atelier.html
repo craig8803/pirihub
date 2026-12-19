@@ -44,9 +44,16 @@
                 <p class="property-rating">5.0 ★ (4 reviews)</p>
             </div>
             <div class="header-buttons">
+                <a href="#booking-section" class="book-now-btn">Book Now</a>
+                <div class="panel-contact">
+                    <input type="email" id="panel-email" placeholder="Your email" autocomplete="email" maxlength="254">
+                    <textarea id="panel-message" rows="2" maxlength="2000" placeholder="Send a message to the host…"></textarea>
+                    <input type="text" id="panel-website" class="panel-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    <button class="panel-contact-send" onclick="sendPanelMessage('atelier')">Send message</button>
+                    <span class="panel-contact-status" id="panel-contact-status"></span>
+                </div>
                 <a href="#reviews-section" class="see-reviews-btn">See Reviews</a>
                 <a href="#add-review-section" class="add-review-btn">Add Review</a>
-                <a href="#booking-section" class="book-now-btn">Book Now</a>
             </div>
         </div>
 
