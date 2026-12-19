@@ -8,6 +8,10 @@ import os
 import json
 import uuid
 import smtplib
+import html
+import re
+import time
+from collections import defaultdict, deque
 from datetime import datetime
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
@@ -76,13 +80,15 @@ def get_exchange_rate(currency_code):
     
     return 1.0  # Fallback to 1:1 if API fails
 
-def send_email(to_email, subject, html_content):
+def send_email(to_email, subject, html_content, reply_to=None):
     """Send email via SMTP."""
     try:
         msg = MIMEMultipart('alternative')
         msg['Subject'] = subject
         msg['From'] = SMTP_EMAIL
         msg['To'] = to_email
+        if reply_to:
+            msg['Reply-To'] = reply_to
         
         msg.attach(MIMEText(html_content, 'html'))
         
@@ -324,6 +330,81 @@ def submit_review():
     except Exception as e:
         print(f"Error submitting review: {e}")
         return jsonify({'error': 'Failed to submit review'}), 500
+
+CONTACT_MAX_MESSAGE_LEN = 2000
+CONTACT_RATE_LIMIT = 3          # messages allowed per IP...
+CONTACT_RATE_WINDOW = 15 * 60   # ...per this many seconds
+CONTACT_HOUSES = {'casa-sol', 'atelier', 'casa-matutina', 'mini-casa'}
+EMAIL_RE = re.compile(r'^[^@\s]+@[^@\s]+\.[^@\s]+$')
+_contact_hits = defaultdict(deque)
+
+
+def _contact_rate_limited(ip):
+    """Simple in-memory sliding-window limit per IP (per worker process)."""
+    now = time.time()
+    hits = _contact_hits[ip]
+    while hits and now - hits[0] > CONTACT_RATE_WINDOW:
+        hits.popleft()
+    if len(hits) >= CONTACT_RATE_LIMIT:
+        return True
+    hits.append(now)
+    return False
+
+
+@app.route('/api/contact', methods=['POST'])
+def contact():
+    """Handle a quick message from a visitor to the host."""
+    try:
+        data = request.get_json(silent=True)
+        if not data:
+            return jsonify({'error': 'No data provided'}), 400
+
+        # Honeypot: real users never see or fill this field.
+        if (data.get('website') or '').strip():
+            return jsonify({'success': True}), 200
+
+        message = (data.get('message') or '').strip()
+        house = (data.get('house') or '').strip()
+        sender_email = (data.get('email') or '').strip()
+
+        if not message:
+            return jsonify({'error': 'Message is required'}), 400
+        if len(message) > CONTACT_MAX_MESSAGE_LEN:
+            return jsonify({'error': f'Message must be under {CONTACT_MAX_MESSAGE_LEN} characters'}), 400
+        if not sender_email or len(sender_email) > 254 or not EMAIL_RE.match(sender_email):
+            return jsonify({'error': 'A valid email address is required'}), 400
+        if house not in CONTACT_HOUSES:
+            house = ''
+
+        if _contact_rate_limited(request.remote_addr or 'unknown'):
+            return jsonify({'error': 'Too many messages. Please try again later.'}), 429
+
+        safe_message = html.escape(message).replace('\n', '<br>')
+        safe_email = html.escape(sender_email)
+        safe_house = html.escape(house)
+
+        subject = f'Visitor message – {house}' if house else 'Visitor message – PiriHub'
+        house_line = f'<p><strong>Property:</strong> {safe_house}</p>' if house else ''
+
+        html_content = f"""
+        <html><body>
+        <h2>New message from a PiriHub visitor</h2>
+        {house_line}
+        <p><strong>From:</strong> {safe_email}</p>
+        <p><strong>Message:</strong></p>
+        <blockquote style="border-left:4px solid #ccc;padding-left:1rem;">{safe_message}</blockquote>
+        <p style="color:#888;font-size:0.85rem;">Sent via the PiriHub quick-contact panel. Reply to this email to answer the visitor.</p>
+        </body></html>
+        """
+
+        if not send_email(ADMIN_EMAIL, subject, html_content, reply_to=sender_email):
+            return jsonify({'error': 'Failed to send message'}), 500
+        return jsonify({'success': True}), 200
+
+    except Exception as e:
+        print(f"Error handling contact message: {e}")
+        return jsonify({'error': 'Failed to send message'}), 500
+
 
 @app.route('/api/reviews/<house_id>', methods=['GET'])
 def get_reviews(house_id):

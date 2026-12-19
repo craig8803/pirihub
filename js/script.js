@@ -872,3 +872,48 @@ document.addEventListener('DOMContentLoaded', function() {
         loadReviews(houseId);
     }
 });
+
+async function sendPanelMessage(house) {
+    const textarea = document.getElementById('panel-message');
+    const emailInput = document.getElementById('panel-email');
+    const honeypot = document.getElementById('panel-website');
+    const status = document.getElementById('panel-contact-status');
+    const message = (textarea.value || '').trim();
+    const email = (emailInput.value || '').trim();
+
+    const showStatus = (text, color) => {
+        status.textContent = text;
+        status.style.color = color;
+    };
+
+    if (!email || !emailInput.checkValidity()) {
+        showStatus('Please enter a valid email so the host can reply.', 'var(--terracotta)');
+        return;
+    }
+    if (!message) {
+        showStatus('Please write a message first.', 'var(--terracotta)');
+        return;
+    }
+
+    try {
+        showStatus('Sending…', 'var(--text)');
+
+        const response = await fetch(`${API_BASE_URL}/api/contact`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message, email, house, website: honeypot ? honeypot.value : '' })
+        });
+
+        if (response.ok) {
+            textarea.value = '';
+            showStatus('Message sent!', 'var(--forest)');
+        } else {
+            const data = await response.json().catch(() => ({}));
+            showStatus(data.error || 'Failed to send. Please try again.', 'var(--terracotta)');
+        }
+    } catch (e) {
+        showStatus('Could not reach server.', 'var(--terracotta)');
+    }
+
+    setTimeout(() => { status.textContent = ''; }, 4000);
+}
