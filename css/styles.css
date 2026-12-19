@@ -207,6 +207,9 @@ h1, h2, h3 {
     padding: 0.75rem;
     border-radius: 10px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    box-sizing: border-box;
+    max-height: calc(100vh - 16rem);
+    overflow-y: auto;
 }
 
 .book-now-btn {
@@ -350,6 +353,12 @@ h1, h2, h3 {
     background-color: #166534;
     transform: scale(0.96) translateY(1px);
     box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+}
+
+.panel-contact-send:disabled {
+    opacity: 0.6;
+    cursor: wait;
+    transform: none;
 }
 
 .panel-hp {
@@ -968,6 +977,7 @@ footer {
         gap: 0.5rem;
         top: 13rem;
         width: 220px;
+        max-height: calc(100vh - 14rem);
     }
     
     .header-buttons a {
@@ -1072,7 +1082,11 @@ footer {
     
     main {
         padding: 1rem;
-        padding-bottom: 120px;
+    }
+
+    /* Reserve room for the fixed bottom panel (on body, so the footer clears it too) */
+    body:has(.header-buttons) {
+        padding-bottom: 300px;
     }
     
     h1 {
@@ -1108,6 +1122,7 @@ footer {
         grid-template-columns: 1fr 1fr;
         gap: 0.5rem;
         padding: 0.75rem;
+        max-height: 60vh;
     }
 
     .panel-contact {
@@ -1222,10 +1237,6 @@ footer {
         padding: 0.75rem;
     }
 
-    main {
-        padding-bottom: 160px;
-    }
-    
     .menu-toggle {
         padding: 0.4rem;
     }
@@ -1560,6 +1571,11 @@ blockquote {
 }
 
 /* ── Properties map ── */
+#property-map {
+    position: relative;
+    z-index: 0;
+}
+
 #properties-map {
     width: 100%;
     height: 420px;

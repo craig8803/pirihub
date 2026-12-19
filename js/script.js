@@ -878,7 +878,12 @@ async function sendPanelMessage(house) {
     const emailInput = document.getElementById('panel-email');
     const honeypot = document.getElementById('panel-website');
     const status = document.getElementById('panel-contact-status');
+    const sendButton = document.querySelector('.panel-contact-send');
     const message = (textarea.value || '').trim();
+
+    if (sendButton && sendButton.disabled) {
+        return;
+    }
     const email = (emailInput.value || '').trim();
 
     const showStatus = (text, color) => {
@@ -896,6 +901,7 @@ async function sendPanelMessage(house) {
     }
 
     try {
+        if (sendButton) sendButton.disabled = true;
         showStatus('Sending…', 'var(--text)');
 
         const response = await fetch(`${API_BASE_URL}/api/contact`, {
@@ -913,6 +919,8 @@ async function sendPanelMessage(house) {
         }
     } catch (e) {
         showStatus('Could not reach server.', 'var(--terracotta)');
+    } finally {
+        if (sendButton) sendButton.disabled = false;
     }
 
     setTimeout(() => { status.textContent = ''; }, 4000);

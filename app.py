@@ -345,10 +345,12 @@ def _contact_rate_limited(ip):
     hits = _contact_hits[ip]
     while hits and now - hits[0] > CONTACT_RATE_WINDOW:
         hits.popleft()
-    if len(hits) >= CONTACT_RATE_LIMIT:
-        return True
-    hits.append(now)
-    return False
+    return len(hits) >= CONTACT_RATE_LIMIT
+
+
+def _contact_record_hit(ip):
+    """Count a message against the IP's limit; only call after a successful send."""
+    _contact_hits[ip].append(time.time())
 
 
 @app.route('/api/contact', methods=['POST'])
@@ -371,12 +373,14 @@ def contact():
             return jsonify({'error': 'Message is required'}), 400
         if len(message) > CONTACT_MAX_MESSAGE_LEN:
             return jsonify({'error': f'Message must be under {CONTACT_MAX_MESSAGE_LEN} characters'}), 400
-        if not sender_email or len(sender_email) > 254 or not EMAIL_RE.match(sender_email):
+        if (not sender_email or len(sender_email) > 254 or not sender_email.isascii()
+                or not EMAIL_RE.match(sender_email)):
             return jsonify({'error': 'A valid email address is required'}), 400
         if house not in CONTACT_HOUSES:
             house = ''
 
-        if _contact_rate_limited(request.remote_addr or 'unknown'):
+        client_ip = request.remote_addr or 'unknown'
+        if _contact_rate_limited(client_ip):
             return jsonify({'error': 'Too many messages. Please try again later.'}), 429
 
         safe_message = html.escape(message).replace('\n', '<br>')
@@ -399,6 +403,7 @@ def contact():
 
         if not send_email(ADMIN_EMAIL, subject, html_content, reply_to=sender_email):
             return jsonify({'error': 'Failed to send message'}), 500
+        _contact_record_hit(client_ip)
         return jsonify({'success': True}), 200
 
     except Exception as e:
