@@ -1,6 +1,11 @@
 {
   "casa-matutina": [
     {
+      "start": "2026-12-26",
+      "end": "2026-12-28",
+      "title": "Airbnb: Reserved"
+    },
+    {
       "start": "2027-09-20",
       "end": "2028-12-24",
       "title": "Airbnb: Airbnb (Not available)"
@@ -11,6 +16,11 @@
       "start": "2026-12-23",
       "end": "2026-12-26",
       "title": "Booking.com: CLOSED - Not available"
+    },
+    {
+      "start": "2026-12-26",
+      "end": "2026-12-28",
+      "title": "Airbnb: Reserved"
     },
     {
       "start": "2026-12-30",
