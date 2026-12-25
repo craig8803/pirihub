@@ -7,7 +7,7 @@
     },
     {
       "start": "2027-09-20",
-      "end": "2028-12-24",
+      "end": "2028-12-25",
       "title": "Airbnb: Airbnb (Not available)"
     }
   ],
@@ -29,11 +29,16 @@
     },
     {
       "start": "2027-09-20",
-      "end": "2028-12-24",
+      "end": "2028-12-25",
       "title": "Airbnb: Airbnb (Not available)"
     }
   ],
   "casa-sol": [
+    {
+      "start": "2026-12-26",
+      "end": "2026-12-28",
+      "title": "Airbnb: Reserved"
+    },
     {
       "start": "2026-12-29",
       "end": "2027-01-02",
@@ -41,7 +46,7 @@
     },
     {
       "start": "2027-12-24",
-      "end": "2028-12-24",
+      "end": "2028-12-25",
       "title": "Airbnb: Airbnb (Not available)"
     }
   ],
@@ -63,7 +68,7 @@
     },
     {
       "start": "2027-09-20",
-      "end": "2028-12-24",
+      "end": "2028-12-25",
       "title": "Airbnb: Airbnb (Not available)"
     }
   ]
