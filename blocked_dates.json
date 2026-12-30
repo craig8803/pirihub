@@ -1,27 +1,17 @@
 {
   "casa-matutina": [
     {
-      "start": "2026-12-26",
-      "end": "2026-12-28",
-      "title": "Airbnb: Reserved"
-    },
-    {
       "start": "2026-12-28",
       "end": "2026-12-30",
       "title": "Airbnb: Reserved"
     },
     {
       "start": "2027-09-25",
-      "end": "2028-12-29",
+      "end": "2028-12-30",
       "title": "Airbnb: Airbnb (Not available)"
     }
   ],
   "atelier": [
-    {
-      "start": "2026-12-26",
-      "end": "2026-12-28",
-      "title": "Airbnb: Reserved"
-    },
     {
       "start": "2026-12-28",
       "end": "2026-12-30",
@@ -34,16 +24,11 @@
     },
     {
       "start": "2027-09-25",
-      "end": "2028-12-29",
+      "end": "2028-12-30",
       "title": "Airbnb: Airbnb (Not available)"
     }
   ],
   "casa-sol": [
-    {
-      "start": "2026-12-26",
-      "end": "2026-12-28",
-      "title": "Airbnb: Reserved"
-    },
     {
       "start": "2026-12-29",
       "end": "2027-01-02",
@@ -51,7 +36,7 @@
     },
     {
       "start": "2027-12-29",
-      "end": "2028-12-29",
+      "end": "2028-12-30",
       "title": "Airbnb: Airbnb (Not available)"
     }
   ],
@@ -68,7 +53,7 @@
     },
     {
       "start": "2027-09-25",
-      "end": "2028-12-29",
+      "end": "2028-12-30",
       "title": "Airbnb: Airbnb (Not available)"
     }
   ]
